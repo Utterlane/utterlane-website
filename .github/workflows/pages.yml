@@ -2,9 +2,9 @@ name: Website — validate and deploy
 
 on:
   push:
-    branches: [website]
+    branches: [main]
   pull_request:
-    branches: [website]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -38,13 +38,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Upload static website
-        if: github.ref == 'refs/heads/website' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/website' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

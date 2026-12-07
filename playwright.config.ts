@@ -6,7 +6,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 3,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4175/Utterlane/',
+    baseURL: 'http://127.0.0.1:4175/utterlane-website/',
     viewport: { width: 1440, height: 1000 },
     reducedMotion: 'reduce',
     screenshot: 'only-on-failure',
@@ -14,8 +14,8 @@ export default defineConfig({
   },
   // Exercise the built artifact under a project path, not just Vite's dev root.
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4175 --strictPort --base /Utterlane/',
-    url: 'http://127.0.0.1:4175/Utterlane/',
+    command: 'npm run preview -- --host 127.0.0.1 --port 4175 --strictPort --base /utterlane-website/',
+    url: 'http://127.0.0.1:4175/utterlane-website/',
     reuseExistingServer: !process.env.CI,
   },
 });

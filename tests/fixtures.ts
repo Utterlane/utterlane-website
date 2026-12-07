@@ -2,7 +2,7 @@ import { test as base } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
-export const latestReleaseApi = 'https://api.github.com/repos/lrq3000/Utterlane/releases/latest';
+export const latestReleaseApi = 'https://api.github.com/repos/Utterlane/Utterlane/releases/latest';
 
 export const test = base.extend({
   context: async ({ context }, use) => {

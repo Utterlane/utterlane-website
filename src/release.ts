@@ -1,4 +1,4 @@
-const latestReleaseApi = 'https://api.github.com/repos/lrq3000/Utterlane/releases/latest';
+const latestReleaseApi = 'https://api.github.com/repos/Utterlane/Utterlane/releases/latest';
 
 export async function showLatestRelease(detail: HTMLElement): Promise<void> {
   try {

@@ -47,7 +47,7 @@ test('presents the promised product and usable download route', async ({ page })
   );
   await expect(page.getByRole('heading', { level: 1 })).toContainText('100%');
   const downloads = page.getByRole('main').getByRole('link', { name: 'Get Utterlane', exact: true });
-  await expect(downloads.first()).toHaveAttribute('href', 'https://github.com/lrq3000/Utterlane/releases/latest');
+  await expect(downloads.first()).toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
   await expect(page.locator('#setup')).toContainText('Size varies by model');
 });
 
@@ -87,7 +87,7 @@ test.describe('latest release metadata', () => {
     await response;
     await expect(page.locator('.hero').getByText('Latest release:', { exact: false })).toBeHidden();
     await expect(page.locator('.hero').getByRole('link', { name: 'Get Utterlane' }))
-      .toHaveAttribute('href', 'https://github.com/lrq3000/Utterlane/releases/latest');
+      .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
   });
 });
 
@@ -245,13 +245,13 @@ test('shows complete content when viewport observers are unavailable', async ({ 
   await expect(page.locator('.speed-word')).toHaveCSS('opacity', '1');
   await expect(page.locator('.privacy-point').first()).toHaveCSS('opacity', '1');
   await expect(page.locator('.closing').getByRole('link', { name: 'Get Utterlane' }))
-    .toHaveAttribute('href', 'https://github.com/lrq3000/Utterlane/releases');
+    .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases');
 });
 
 test('keeps content and FAQ usable with JavaScript disabled', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4175/Utterlane/');
+  await page.goto('http://127.0.0.1:4175/utterlane-website/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   for (const id of ['speed', 'compare', 'on-device', 'everyday', 'privacy', 'setup', 'faq']) {
     await expect(page.locator(`#${id}`).getByRole('heading').first()).toBeVisible();
@@ -261,7 +261,7 @@ test('keeps content and FAQ usable with JavaScript disabled', async ({ browser }
   await expect(page.locator('#faq details').first()).toContainText('import');
   await expect(page.getByRole('button', { name: /animations/ })).toBeHidden();
   await expect(page.locator('.hero').getByRole('link', { name: 'Get Utterlane' }))
-    .toHaveAttribute('href', 'https://github.com/lrq3000/Utterlane/releases/latest');
+    .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
   await context.close();
 });
 

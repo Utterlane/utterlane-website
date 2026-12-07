@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lrq3000.github.io/Utterlane/sitemap.xml
+Sitemap: https://utterlane.app/sitemap.xml
