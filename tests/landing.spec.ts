@@ -43,12 +43,27 @@ test('meeting speech flows into matching transcript rows and respects motion con
 test('presents the promised product and usable download route', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Near real-time transcription. On your Android phone.',
+    'Near real-time transcription. On your device.',
   );
   await expect(page.getByRole('heading', { level: 1 })).toContainText('100%');
   const downloads = page.getByRole('main').getByRole('link', { name: 'Get Utterlane', exact: true });
   await expect(downloads.first()).toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
   await expect(page.locator('#setup')).toContainText('Size varies by model');
+});
+
+test('offers both products with their platform status', async ({ page }) => {
+  await page.goto('./');
+  const apps = page.locator('#setup .apps-grid');
+  await expect(apps.locator('.app-card')).toHaveCount(2);
+  await expect(apps).toContainText('Utterlane for Android');
+  await expect(apps).toContainText('Stable');
+  await expect(apps).toContainText('Utterlane Desktop');
+  await expect(apps).toContainText('Public preview');
+  await expect(apps).toContainText('Windows 10/11 x64 preview');
+  await expect(apps).toContainText('macOS, Linux X11 and Linux Wayland experimental');
+  await expect(apps.getByRole('link', { name: 'Download for Windows' }))
+    .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane-Desktop/releases');
+  await expect(page.locator('#faq')).toContainText('Is there a desktop app?');
 });
 
 test.describe('latest release metadata', () => {
