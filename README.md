@@ -75,7 +75,7 @@ The illustrations are labeled demonstrations. Text arrives in **segments** to re
 
 ## Content and design maintenance
 
-The initial content follows the Android README at `cad85a1`. Keep requirements, model sizes, feature claims, privacy details, and download URLs in sync with [the current Android README](https://github.com/Utterlane/Utterlane#readme) and the [desktop README](https://github.com/Utterlane/Utterlane-Desktop#readme). The quickstart app cards state the tested platform (Windows 10/11 x64 preview) and that macOS, Linux X11 and Linux Wayland are experimental; do not upgrade those labels until the desktop repository records native acceptance.
+The initial content follows the Android README at `cad85a1`. Keep requirements, model sizes, feature claims, privacy details, and download URLs in sync with [the current Android README](https://github.com/Utterlane/Utterlane#readme) and the [desktop README](https://github.com/Utterlane/Utterlane-Desktop#readme). The quickstart app cards state the tested platform (Windows x64 preview) and that macOS, Linux X11 and Linux Wayland are experimental; do not upgrade those labels until the desktop repository records native acceptance.
 
 The primary download links point to GitHub Releases, not a specific APK or an unverified store listing. Setup copy states that an Utterlane APK must be available there; building from source remains linked as an alternative.
 

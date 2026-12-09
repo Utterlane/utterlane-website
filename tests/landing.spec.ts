@@ -59,7 +59,7 @@ test('offers both products with their platform status', async ({ page }) => {
   await expect(apps).toContainText('Stable');
   await expect(apps).toContainText('Utterlane Desktop');
   await expect(apps).toContainText('Public preview');
-  await expect(apps).toContainText('Windows 10/11 x64 preview');
+  await expect(apps).toContainText('Windows x64 preview');
   await expect(apps).toContainText('macOS, Linux X11 and Linux Wayland experimental');
   await expect(apps.getByRole('link', { name: 'Download for Windows' }))
     .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane-Desktop/releases');
