@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F1F5FB">
+    <meta name="color-scheme" content="light">
+    <meta name="darkreader-lock">
+    <title>Download Utterlane for Android, Windows, macOS and Linux</title>
+    <meta name="description" content="Download Utterlane for Android or the Windows desktop preview. macOS, Linux X11 and Linux Wayland are experimental. We suggest this device's build first and keep every other platform available.">
+    <link rel="canonical" href="https://utterlane.app/download/">
+    <link rel="icon" type="image/png" href="../brand/icon.png">
+    <link rel="apple-touch-icon" href="../brand/icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Utterlane">
+    <meta property="og:title" content="Download Utterlane">
+    <meta property="og:description" content="Android and Windows preview downloads, with experimental macOS and Linux sources. Offline, private and free.">
+    <meta property="og:url" content="https://utterlane.app/download/">
+    <meta property="og:image" content="https://utterlane.app/brand/social-preview.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Utterlane — fast, offline transcription on Android and desktop">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>
+      // Restore before the stylesheets paint. Keep this key in sync with
+      // ThemePreference; slow or unavailable module downloads must not flash
+      // the light palette over a visitor's explicitly saved dark preference.
+      try {
+        const theme = localStorage.getItem('utterlane-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === 'dark' ? '#0E1727' : '#F1F5FB';
+        }
+      } catch (_) { /* Storage restrictions leave the initial light theme intact. */ }
+    </script>
+    <link rel="stylesheet" href="../src/styles.css">
+    <link rel="stylesheet" href="../src/download.css">
+    <script type="module" src="../src/download.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Shared line icons are local vectors; the wordmark stays the supplied
+         raster artwork and is never reconstructed with a font or an SVG. -->
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+        <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.2 11.2 0 0 1 5.8 0C17.3 5.4 18.3 5.7 18.3 5.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.3.8 1 .8 2.1v2.9c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+        <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.2 9 9 0 1 0 20.8 13.2Z"/></symbol>
+        <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main navigation">
+        <a class="brand" href="../" aria-label="Utterlane home"><img class="wordmark-light" src="../brand/wordmark.png" alt="Utterlane — Fast. Offline. Transcription." width="175" height="53" fetchpriority="high"><img class="wordmark-dark" src="../brand/wordmark-dark.png" alt="Utterlane — Fast. Offline. Transcription." width="175" height="53"></a>
+        <div class="nav-links">
+          <a class="desktop-link" href="../#everyday">Everyday uses</a>
+          <a class="desktop-link" href="../#privacy">Why local?</a>
+          <a class="github-link desktop-link" href="https://github.com/Utterlane/Utterlane"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a class="nav-cta" href="#platforms">All platforms</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="download-hero" aria-labelledby="download-title">
+        <div class="container">
+          <p class="section-kicker">Downloads</p>
+          <h1 id="download-title">Download Utterlane</h1>
+          <p class="download-summary">One local-first transcription workspace, on the device you already use. We suggest this device's build first; every other platform stays below, so a wrong guess costs one click.</p>
+          <p class="detection" data-detection-note aria-live="polite">Choose the platform that matches this device. Detection is only a suggestion.</p>
+        </div>
+      </section>
+
+      <section class="platforms" id="platforms" aria-labelledby="platforms-title">
+        <div class="container">
+          <div class="platforms-heading">
+            <h2 id="platforms-title">All platforms</h2>
+            <p class="section-summary">Stable on Android. Windows is a public desktop preview. macOS and Linux are experimental and published as source.</p>
+          </div>
+
+          <div class="platform-grid">
+            <article class="platform-card" id="android" data-platform="android" data-label="Android">
+              <div class="platform-card-head">
+                <div><p class="platform-label">Mobile</p><h3>Android</h3></div>
+                <div class="platform-tags">
+                  <span class="detected-badge" data-detected-badge hidden>Suggested for this device</span>
+                  <span class="app-status">Stable</span>
+                </div>
+              </div>
+              <p class="platform-copy">Voice typing in any app, plus audio and voice-message transcription. Keyboard mic, accessibility button or floating mic.</p>
+              <ul class="platform-meta"><li>Android 8.0 or later</li><li>ARM64 device</li><li>Space for a speech model</li></ul>
+              <div class="platform-actions">
+                <a class="button primary" href="https://github.com/Utterlane/Utterlane/releases/latest">Download APK <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+                <a class="text-link" href="https://github.com/Utterlane/Utterlane/releases">All releases <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
+            </article>
+
+            <article class="platform-card" id="windows" data-platform="windows" data-label="Windows">
+              <div class="platform-card-head">
+                <div><p class="platform-label">Desktop</p><h3>Windows</h3></div>
+                <div class="platform-tags">
+                  <span class="detected-badge" data-detected-badge hidden>Suggested for this device</span>
+                  <span class="app-status preview">Public preview</span>
+                </div>
+              </div>
+              <p class="platform-copy">Dictation, Markdown notes, speaker-labelled meetings and lecture captions in one local workspace.</p>
+              <ul class="platform-meta"><li>Windows x64</li><li>Packaged preview</li><li>Unzip and run</li></ul>
+              <div class="platform-actions">
+                <a class="button primary" href="https://github.com/Utterlane/Utterlane-Desktop/releases">Download for Windows <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+                <a class="text-link" href="https://github.com/Utterlane/Utterlane-Desktop">Desktop repository <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
+              <p class="platform-footnote">Choose the latest Windows x64 zip from Releases. No installer is provided yet.</p>
+            </article>
+
+            <article class="platform-card" id="macos" data-platform="macos" data-label="macOS">
+              <div class="platform-card-head">
+                <div><p class="platform-label">Desktop</p><h3>macOS</h3></div>
+                <div class="platform-tags">
+                  <span class="detected-badge" data-detected-badge hidden>Suggested for this device</span>
+                  <span class="app-status experimental">Experimental</span>
+                </div>
+              </div>
+              <p class="platform-copy">The AppKit panel and the shared workspace source are published. There is no macOS package yet and native validation is still open.</p>
+              <ul class="platform-meta"><li>Source only</li><li>No package</li><li>Native validation in progress</li></ul>
+              <div class="platform-actions">
+                <a class="text-link" href="https://github.com/Utterlane/Utterlane-Desktop#run-the-native-graphical-workspace">Build instructions <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
+            </article>
+
+            <article class="platform-card" id="linux" data-platform="linux" data-label="Linux">
+              <div class="platform-card-head">
+                <div><p class="platform-label">Desktop</p><h3>Linux</h3></div>
+                <div class="platform-tags">
+                  <span class="detected-badge" data-detected-badge hidden>Suggested for this device</span>
+                  <span class="app-status experimental">Experimental</span>
+                </div>
+              </div>
+              <p class="platform-copy">X11 and Wayland are separate targets. The X11 adapter, wlroots layer-shell HUD, GNOME Shell extension and KDE Plasma component are published as source.</p>
+              <ul class="platform-meta"><li>X11 and Wayland</li><li>Source only</li><li>Native validation in progress</li></ul>
+              <div class="platform-actions">
+                <a class="text-link" href="https://github.com/Utterlane/Utterlane-Desktop#run-the-native-graphical-workspace">Build instructions <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
+            </article>
+          </div>
+          <p class="platform-boundary">A browser cannot tell an X11 session from a Wayland session, so Linux is recommended as one platform. No iOS build exists; Android and desktop are the supported targets.</p>
+        </div>
+      </section>
+
+      <section class="download-help section-pad" id="help" aria-labelledby="help-title">
+        <div class="container">
+          <p class="section-kicker">Before you install</p>
+          <h2 id="help-title">A short install guide</h2>
+          <div class="help-grid">
+            <div>
+              <h3>Android</h3>
+              <p>Download the APK, open it and allow installation from your browser or file manager if prompted. The in-app setup guide then chooses a speech model. F-Droid and Google Play listings are still planned.</p>
+              <a class="text-link" href="https://github.com/Utterlane/Utterlane/blob/main/docs/user-guide.md">Android user guide <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+            <div>
+              <h3>Windows</h3>
+              <p>Download the latest Windows x64 zip, extract the whole folder and run <code>utterlane.exe</code>. Keep the bundled engine files beside it. macOS and Linux build from the desktop repository and remain experimental.</p>
+              <a class="text-link" href="https://github.com/Utterlane/Utterlane-Desktop/blob/main/docs/release-packaging.md">Windows packaging notes <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </div>
+          <p class="download-footnote"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>No account, subscription or speech upload on either platform. Offline after the model download.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="../" aria-label="Utterlane home"><img class="wordmark-light" src="../brand/wordmark.png" alt="Utterlane — Fast. Offline. Transcription." width="175" height="53" loading="lazy"><img class="wordmark-dark" src="../brand/wordmark-dark.png" alt="Utterlane — Fast. Offline. Transcription." width="175" height="53" loading="lazy"></a><nav aria-label="Footer navigation"><a href="../">Home</a><a href="https://github.com/Utterlane/Utterlane">Android source</a><a href="https://github.com/Utterlane/Utterlane-Desktop">Desktop source</a><a href="https://github.com/Utterlane/Utterlane/blob/main/PRIVACY_POLICY.md">Privacy</a><a href="https://github.com/Utterlane/Utterlane/blob/main/LICENSE">License</a></nav></div><div class="footer-bottom"><p>Made with ❤️ by <a href="https://github.com/lrq3000">Stephen Karl Larroque</a>.</p><p>Built on NVIDIA Parakeet, sherpa-onnx, CrispASR &amp; ggml.<br>© 2026 Utterlane contributors.</p></div></div></footer>
+  </body>
+</html>

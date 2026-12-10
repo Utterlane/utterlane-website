@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "The utterlane.app landing page for the local-first Utterlane transcription apps.",
+  "description": "The utterlane.app product site and download page for the local-first Utterlane transcription apps.",
   "license": "Apache-2.0",
   "engines": { "node": ">=22.12.0" },
   "scripts": {

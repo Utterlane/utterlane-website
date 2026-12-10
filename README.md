@@ -51,11 +51,22 @@ The custom domain requires the apex `A`/`AAAA` records to point at GitHub Pages 
 
 GitHub Pages configuration does not publish uncommitted local files. No custom token or secret is needed; deployment uses the workflow's scoped `GITHUB_TOKEN` and OIDC token. Build permissions are read-only; Pages permissions belong only to the deployment job.
 
-The Vite base is `./`, so assets work beneath repository paths and custom domains. If the public domain or repository name changes, also update the canonical/Open Graph URLs in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+The Vite base is `./`, so assets work beneath repository paths and custom domains. If the public domain or repository name changes, also update the canonical/Open Graph URLs in `index.html`, `download/index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+
+## Download page
+
+`download/index.html` is a second Vite entry point published at **https://utterlane.app/download/**. It lists Android, Windows, macOS and Linux with their real status, and every download route on the landing page now leads there.
+
+`src/download.ts` reads `navigator.userAgentData.platform` first and the user agent second, moves the matching card to the front and marks it **Suggested for this device**. Detection is advisory only: all four cards stay in the DOM, a visitor can ignore the suggestion, JavaScript-disabled visitors see the static order, and an iPhone or iPad visitor gets an explanation that no iOS build exists. Linux is one card because a browser cannot distinguish X11 from Wayland.
+
+Keep the platform content and destinations in sync with both product repositories, and update `tests/download.spec.ts` when a platform, its status or a link changes.
 
 ## Page and motion architecture
 
 - `index.html`: complete semantic content, native FAQ disclosures, metadata.
+- `download/index.html`: every supported platform, its status and its real download or source link.
+- `src/download.ts`: advisory platform detection and card ordering; the static page works without it.
+- `src/download.css`: download-page cards and layout, using the shared tokens.
 - `src/styles.css`: Blue harmony tokens, typography, layout and breakpoints.
 - `src/illustrations.css`: original CSS phone and on-device processing scenes.
 - `src/theme.ts`: explicit light/dark choice, local persistence and header control.
@@ -66,6 +77,7 @@ The Vite base is `./`, so assets work beneath repository paths and custom domain
 - `src/demos.ts`: bounded decorative waveform construction (no audio capture).
 - `public/brand/`: original artwork and its provenance.
 - `tests/landing.spec.ts`: user-facing contracts and accessibility checks.
+- `tests/download.spec.ts`: platform detection, override links, no-JavaScript behavior and download-page accessibility.
 
 Animations start automatically on every visit, even when `prefers-reduced-motion` is enabled. The fixed control lets a visitor explicitly play or pause them for that visit; OS preference changes do not override this control. No motion preference is stored. Without JavaScript, the core page content, download links, and FAQs remain available. On small or short screens, the story uses normal page flow rather than a pinned viewport.
 

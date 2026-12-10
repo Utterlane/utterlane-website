@@ -47,7 +47,7 @@ test('presents the promised product and usable download route', async ({ page })
   );
   await expect(page.getByRole('heading', { level: 1 })).toContainText('100%');
   const downloads = page.getByRole('main').getByRole('link', { name: 'Get Utterlane', exact: true });
-  await expect(downloads.first()).toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
+  await expect(downloads.first()).toHaveAttribute('href', './download/');
   await expect(page.locator('#setup')).toContainText('Size varies by model');
 });
 
@@ -62,7 +62,7 @@ test('offers both products with their platform status', async ({ page }) => {
   await expect(apps).toContainText('Windows x64 preview');
   await expect(apps).toContainText('macOS, Linux X11 and Linux Wayland experimental');
   await expect(apps.getByRole('link', { name: 'Download for Windows' }))
-    .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane-Desktop/releases');
+    .toHaveAttribute('href', './download/#windows');
   await expect(page.locator('#faq')).toContainText('Is there a desktop app?');
 });
 
@@ -71,14 +71,14 @@ test.describe('latest release metadata', () => {
 
   test('shows the GitHub tag and UTC publication date below only the first main download', async ({ page }) => {
     await page.goto('./');
-    const detail = page.getByText('Latest release: v90.8.7 · Published Feb 3, 2025', { exact: true });
+    const detail = page.getByText('Latest Android release: v90.8.7 · Published Feb 3, 2025', { exact: true });
     await expect(detail).toBeVisible();
     await expect(detail).toHaveCount(1);
     await expect(detail.locator('time')).toHaveAttribute('datetime', '2025-02-03');
     const download = page.getByRole('main').getByRole('link', { name: 'Get Utterlane', exact: true }).first();
     const button = (await download.boundingBox())!;
     expect((await detail.boundingBox())!.y).toBeGreaterThan(button.y + button.height);
-    await expect(page.getByText('Latest release:', { exact: false })).toHaveCount(1);
+    await expect(page.getByText('Latest Android release:', { exact: false })).toHaveCount(1);
   });
 
   for (const [description, published_at] of [['missing', undefined], ['invalid', 'not a date']] as const) {
@@ -88,7 +88,7 @@ test.describe('latest release metadata', () => {
         json: { tag_name: 'v91.2.3', published_at },
       }));
       await page.goto('./');
-      await expect(page.getByText('Latest release: v91.2.3', { exact: true })).toBeVisible();
+      await expect(page.getByText('Latest Android release: v91.2.3', { exact: true })).toBeVisible();
     });
   }
 
@@ -100,9 +100,9 @@ test.describe('latest release metadata', () => {
     const response = page.waitForResponse(latestReleaseApi);
     await page.goto('./');
     await response;
-    await expect(page.locator('.hero').getByText('Latest release:', { exact: false })).toBeHidden();
+    await expect(page.locator('.hero').getByText('Latest Android release:', { exact: false })).toBeHidden();
     await expect(page.locator('.hero').getByRole('link', { name: 'Get Utterlane' }))
-      .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
+      .toHaveAttribute('href', './download/');
   });
 });
 
@@ -260,7 +260,7 @@ test('shows complete content when viewport observers are unavailable', async ({ 
   await expect(page.locator('.speed-word')).toHaveCSS('opacity', '1');
   await expect(page.locator('.privacy-point').first()).toHaveCSS('opacity', '1');
   await expect(page.locator('.closing').getByRole('link', { name: 'Get Utterlane' }))
-    .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases');
+    .toHaveAttribute('href', './download/');
 });
 
 test('keeps content and FAQ usable with JavaScript disabled', async ({ browser }) => {
@@ -276,7 +276,7 @@ test('keeps content and FAQ usable with JavaScript disabled', async ({ browser }
   await expect(page.locator('#faq details').first()).toContainText('import');
   await expect(page.getByRole('button', { name: /animations/ })).toBeHidden();
   await expect(page.locator('.hero').getByRole('link', { name: 'Get Utterlane' }))
-    .toHaveAttribute('href', 'https://github.com/Utterlane/Utterlane/releases/latest');
+    .toHaveAttribute('href', './download/');
   await context.close();
 });
 

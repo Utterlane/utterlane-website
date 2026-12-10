@@ -13,7 +13,7 @@ export async function showLatestRelease(detail: HTMLElement): Promise<void> {
     const tag = typeof release?.tag_name === 'string' ? release.tag_name.trim() : '';
     if (!tag) return;
 
-    detail.textContent = `Latest release: ${tag}`;
+    detail.textContent = `Latest Android release: ${tag}`;
     if (typeof release?.published_at === 'string') {
       const published = new Date(release.published_at);
       if (Number.isFinite(published.getTime())) {
